@@ -14,9 +14,10 @@ export function itemRow(item, { type = "checkbox", groupName, checked, onChange 
   const input = el("input", { type, id: `L-${item.garment}-${item.id}`, checked });
   if (groupName) input.name = groupName;
   input.addEventListener("change", () => onChange(input.checked));
-  const thumb = el("span", { className: "thumb" }, el("img", { src: item.src, alt: "", loading: "lazy" }));
+  const thumb = el("span", { className: "thumb" }, el("img", { src: item.thumb || item.src, alt: "", loading: "lazy" }));
   const lbl = el("span", { className: "lbl" }, el("b", { textContent: item.label }));
-  if (item.tags.length) lbl.append(el("span", { className: "chips" }, ...item.tags.map(t => el("span", { className: "chip", textContent: t }))));
+  const chips = item.tags.map(t => el("span", { className: "chip", textContent: t }));
+  if (chips.length) lbl.append(el("span", { className: "chips" }, ...chips));
   if (item.rule) lbl.append(el("span", { className: "note", textContent: `Not with ${titleCase(item.rule)}` }));
   if (item.needs) lbl.append(el("span", { className: "note", textContent: `Only with the ${titleCase(item.needs)}` }));
   const row = el("label", { className: "row" }, input, thumb, lbl);
@@ -40,11 +41,11 @@ function section(title, items, ...content) {
   return sec;
 }
 
+const sentenceCase = text => text.toLowerCase().replace(/(^|[.!?]\s+)([a-z])/g, (m, s, c) => s + c.toUpperCase());
+
 // Section headings: each word starts with a capital, the rest lowercase ("ALICE RIG + POUCHES" -> "Alice Rig + Pouches").
 // Display only: Drive folders keep their own names.
 const headingCase = text => text.toLowerCase().replace(/(^|[\s(\-\/])(\p{L})/gu, (m, s, c) => s + c.toUpperCase());
-
-const sentenceCase = text => text.toLowerCase().replace(/(^|[.!?]\s+)([a-z])/g, (m, s, c) => s + c.toUpperCase());
 
 /**
  * The current branch's sections for one garment, top section first (as stacked in the template).
@@ -52,6 +53,10 @@ const sentenceCase = text => text.toLowerCase().replace(/(^|[.!?]\s+)([a-z])/g, 
  */
 export function itemSections(sections, { isOn, groupIsEmpty, onToggle, onGroupNone }) {
   const out = [];
+  // A group can span sections (e.g. plain, patterned and ranked tunics): one pick across all of them,
+  // with the "None" choice shown once, in the topmost of those sections.
+  const sectionsWith = g => sections.filter(s => s.items.some(l => l.group === g)).length;
+  const noneShown = new Set();
   for (const s of [...sections].reverse()) {
     const items = [...s.items].reverse();
     if (!items.length) continue;
@@ -62,9 +67,11 @@ export function itemSections(sections, { isOn, groupIsEmpty, onToggle, onGroupNo
       if (seen.has(l.group)) continue;
       seen.add(l.group);
       const groupName = `${l.garment}-${l.group}`;
+      const shared = sectionsWith(l.group) > 1, none = !noneShown.has(l.group);
+      noneShown.add(l.group);
       content.push(el("fieldset", { className: "pick" },
-        el("legend", { textContent: "Choose one" }),
-        noneRow(groupName, groupIsEmpty(l.group), () => onGroupNone(l.group)),
+        el("legend", { textContent: shared ? "Choose one (one pick across sections)" : "Choose one" }),
+        ...(none ? [noneRow(groupName, groupIsEmpty(l.group), () => onGroupNone(l.group))] : []),
         ...items.filter(o => o.group === l.group).map(o => itemRow(o, { type: "radio", groupName, checked: isOn(o), onChange: on => onToggle(o, on) }))));
     }
     out.push(section(s.name, items, ...content));
@@ -134,6 +141,26 @@ export function branchButtons(branches, onPick) {
     divider.setAttribute("aria-orientation", "vertical");
     return [divider, btn];
   });
+}
+
+// Hide the item rows that don't pass show(id), and any pick-one group or section left with nothing showing.
+// While filtering, the "None" choices hide too. Returns how many items are showing.
+export function filterList(root, show, filtering) {
+  let total = 0;
+  root.querySelectorAll(".sec").forEach(sec => {
+    let n = 0;
+    sec.querySelectorAll(".row").forEach(r => {
+      const ok = r.dataset.id ? show(+r.dataset.id) : !filtering;
+      r.hidden = !ok;
+      if (ok && r.dataset.id) n++;
+    });
+    sec.querySelectorAll(".pick").forEach(f => { f.hidden = !f.querySelector(".row[data-id]:not([hidden])"); });
+    sec.querySelectorAll(".secnote").forEach(p => { p.hidden = filtering; });
+    sec.hidden = !n;
+    if (filtering && n) sec.open = true;
+    total += n;
+  });
+  return total;
 }
 
 export function loadError(message, onRetry) {

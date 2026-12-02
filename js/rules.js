@@ -28,6 +28,27 @@ export function branchesInUse(branchNames, items, isOn) {
   return branchNames.filter(b => used.has(b));
 }
 
+// Plate pieces in the outfit (Armour Guide v3). The shirt and pants versions of one armour share a piece key
+// and count once, at the higher value. Items without a value count 0.
+export const PLATE = { full: 24 };
+export function plateCount(items, isOn) {
+  const byPiece = new Map();
+  let total = 0;
+  for (const l of items) {
+    if (!l.plate || !isOn(l)) continue;
+    if (!l.piece) { total += l.plate; continue; }
+    byPiece.set(l.piece, Math.max(byPiece.get(l.piece) || 0, l.plate));
+  }
+  for (const v of byPiece.values()) total += v;
+  return total;
+}
+// City of Larova ranks by the most plate pieces each may wear (Armour Guide v3). MR2 allows 6, same as MR1.
+export const RANK_PLATES = [[0, "LR1"], [4, "LR3"], [6, "MR1"], [10, "MR3"], [14, "HR1"], [20, "HR2"], [24, "HR3"]];
+export function rankForPlates(n) {
+  const r = RANK_PLATES.find(([max]) => n <= max);
+  return r ? r[1] : null;
+}
+
 // Two branches may share an outfit when either lists the other in canMixWith.
 const listOf = names => names.length < 3 ? names.join(" and ") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 const mixable = (a, b) => a.name === b.name || a.canMixWith.includes(b.name) || b.canMixWith.includes(a.name);
@@ -46,4 +67,11 @@ export function outfitWarnings({ branches, allItems, garmentItems, isOn }) {
     ],
     flagged: new Set([...pairs.flat(), ...needs]),
   };
+}
+
+// For the Armour / Clothing filter: anything that counts plates, sits in an armour or chainmail section,
+// or is named like an armour piece (maille, gambesons and padding included). Everything else is clothing.
+const ARMOUR_WORDS = /armou?r|chain|maille?\b|mail\b|gambeson|plate|scale|lamellar|coif|rondel|besagew|jackchain|gauntl|pauldron|spauld|bracer|couter|greave|cuisse|pole?y|tasset|cuirass|linothorax|gorget|hauberk|haubergeon|jerkin|brigandine/i;
+export function isArmour(item) {
+  return item.plate > 0 || ARMOUR_WORDS.test(item.section) || ARMOUR_WORDS.test(item.label);
 }

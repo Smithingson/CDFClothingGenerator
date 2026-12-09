@@ -4,7 +4,7 @@
 import { GARMENTS, GARMENT_LABEL, TEMPLATE, SHOWCASE } from "./config.js";
 import { loadCatalog, parseName } from "./catalog.js";
 import { Outfit } from "./outfit.js";
-import { outfitWarnings, isArmour } from "./rules.js";
+import { outfitWarnings, isArmour, setPartners } from "./rules.js";
 import { loadImage, forgetImage, drawTemplate, drawShowcase, newCanvas, canvasBlob, layersZip, saveBlob } from "./render.js";
 import { itemSections, customSection, updateCounts, updateCustomPositions, branchButtons, filterList, loadError } from "./ui.js";
 
@@ -170,6 +170,9 @@ function showStatus() {
   $("warn").textContent = messages.join(" ");
   const ids = new Set([...flagged].map(l => l.id));
   document.querySelectorAll(".row[data-id]").forEach(r => r.classList.toggle("clash", ids.has(+r.dataset.id)));
+  // Faint green on the unticked layers that go with a ticked one (both garments: a coat's − half is on the pants).
+  const partners = new Set(setPartners(GARMENTS.flatMap(x => catalog.garments[x].items), isOn).map(l => l.id));
+  document.querySelectorAll(".row[data-id]").forEach(r => r.classList.toggle("partner", partners.has(+r.dataset.id)));
 }
 
 // ---- Lists ---------------------------------------------------------------------------------------------

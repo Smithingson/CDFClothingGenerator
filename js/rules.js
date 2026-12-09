@@ -22,6 +22,15 @@ export function missing(items, isOn) {
   return on.filter(l => l.needs && !on.some(o => o !== l && mentions(o, l.needs)));
 }
 
+// Unticked items that share a matching set with a ticked item (a coat's collar or − half, an ALICE belt's
+// suspenders). Items whose pick-one group already has a pick are left out: they're alternatives, not partners.
+export function setPartners(items, isOn) {
+  const on = items.filter(isOn);
+  const liveSets = new Set(on.flatMap(l => l.sets || []));
+  const pickedGroups = new Set(on.map(l => l.group).filter(Boolean));
+  return items.filter(l => !isOn(l) && (l.sets || []).some(s => liveSets.has(s)) && !pickedGroups.has(l.group));
+}
+
 // Branches with ticked generator items (the player's own PNGs have no branch), in branch order.
 export function branchesInUse(branchNames, items, isOn) {
   const used = new Set(items.filter(l => l.branch && isOn(l)).map(l => l.branch));

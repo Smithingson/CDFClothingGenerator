@@ -150,3 +150,25 @@ test("the shipped layout and branch config agree", () => {
     }
   }
 });
+
+test("matching sets light up partners of ticked items, across garments", async () => {
+  const { setPartners } = await import("../js/rules.js");
+  const lay = { A: {
+    shirt: [{ section: "COATS", items: [{ name: "Coat +", set: "coat", group: "outer" }, { name: "Coat Raid", set: "coat", group: "outer" }, { name: "Collar", set: "coat" }, { name: "Loadout", set: ["belt", "surplus"] }] }],
+    pants: [{ section: "DROP", items: [{ name: "Coat -", set: "coat" }] }],
+  } };
+  const up = { A: {
+    shirt: [{ section: "COATS", items: [file("Coat +", 1), file("Coat Raid", 2), file("Collar", 3), file("Loadout", 4)] }],
+    pants: [{ section: "DROP", items: [file("Coat -", 5)] }],
+  } };
+  const c = buildCatalog({ branches: [{ name: "A", slug: "a" }] }, lay, up);
+  const all = [...c.garments.shirt.items, ...c.garments.pants.items];
+  const by = n => all.find(l => l.name === n);
+  assert.deepEqual(by("Loadout").sets, ["A/belt", "A/surplus"]);
+  const on = new Set([by("Coat +").id]);
+  // the collar and the pants half light up; the other coat in the same pick-one group doesn't; the loadout isn't in the set
+  assert.deepEqual(names(setPartners(all, l => on.has(l.id))), ["Collar", "Coat -"]);
+  on.add(by("Collar").id);
+  assert.deepEqual(names(setPartners(all, l => on.has(l.id))), ["Coat -"]);
+  assert.deepEqual(setPartners(all, () => false), []);
+});

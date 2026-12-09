@@ -35,6 +35,8 @@ const key = (section, name) => `${section.trim().toLowerCase()}\u0000${name.trim
  *           plate: armour pieces it counts as (Armour Guide v3); piece: shared by the shirt and pants versions
  *           of the same armour, which count once
  *           group is unique per branch and garment ("Ingeld/gambeson"); null when the item isn't in a pick-one group.
+ *           sets: matching-set keys ("CDF/m65-olive"), from the layout's "set" (a name or a list); a set can span
+ *           the shirt and pants (a coat's + and − halves)
  */
 export function buildCatalog(config, layout, uploads) {
   const branches = config.branches.map(b => ({ name: b.name, slug: b.slug, tier: b.tier || "noble", canMixWith: b.canMixWith || [], ...branchAssets(b.slug) }));
@@ -49,6 +51,7 @@ export function buildCatalog(config, layout, uploads) {
         id: nextId++, branch, garment, section, name, ...parseName(name),
         group: extra.group ? `${branch}/${extra.group}` : null, isDefault: !!extra.default,
         plate: extra.plate || 0, piece: extra.piece ? `${branch}/${extra.piece}` : null,
+        sets: [].concat(extra.set || []).map(s => `${branch}/${s}`),
         src: file.src, thumb: file.thumb || file.src, x: file.x, y: file.y,
       });
       const own = (layout[branch]?.[garment] || []).map(s => {

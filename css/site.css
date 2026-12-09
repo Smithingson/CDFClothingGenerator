@@ -131,6 +131,7 @@ canvas { display: block; width: 100%; height: auto; max-width: 100%; aspect-rati
 .row { display: grid; grid-template-columns: auto 64px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 8px; background: var(--card); cursor: pointer; min-height: 84px; }
 .row:has(input:checked) { border-color: var(--accent); background: var(--tint); }
 .row:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 1px; }
+.row.partner { border-color: rgba(120, 190, 110, .5); background: rgba(110, 180, 100, .12); }
 .row.clash { border-color: var(--warn); }
 .row input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
 .thumb { width: 64px; height: 64px; border-radius: 6px; overflow: hidden; display: grid; place-items: center;

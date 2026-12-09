@@ -177,6 +177,8 @@
       {"section":"ALICE RIG + POUCHES", "items": [
         {"name":"ALICE Belt","set":"alice"},
         {"name":"Suspenders","set":"alice"},
+        {"name":"Surplus ALICE Belt","set":"surplus-alice"},
+        {"name":"Surplus Suspenders","set":"surplus-alice"},
         {"name":"LOADOUT #1","set":["alice","surplus-alice"]},
         {"name":"LOADOUT #2","set":["alice","surplus-alice"]},
         {"name":"LOADOUT #3","set":["alice","surplus-alice"]},
@@ -184,9 +186,7 @@
         {"name":"LOADOUT #5","set":["alice","surplus-alice"]},
         {"name":"LOADOUT #6","set":["alice","surplus-alice"]},
         {"name":"LOADOUT #7","set":["alice","surplus-alice"]},
-        {"name":"LOADOUT #8","set":["alice","surplus-alice"]},
-        {"name":"Surplus ALICE Belt","set":"surplus-alice"},
-        {"name":"Surplus Suspenders","set":"surplus-alice"}
+        {"name":"LOADOUT #8","set":["alice","surplus-alice"]}
       ]},
       {"section":"ROTHCO MOLLE MODULAR VEST + POUCHES", "items": [
         {"name":"Rothco MOLLE Modular Vest","set":"rothco-vest"},

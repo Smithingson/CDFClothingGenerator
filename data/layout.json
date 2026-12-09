@@ -132,14 +132,6 @@
         {"name":"Engineer Coveralls (Tan) +","group":"coveralls","set":"engineer-coveralls-tan"},
         {"name":"Rolled Up Engineer Coveralls (Tan) +","group":"coveralls","set":"rolled-up-engineer-coveralls-tan"}
       ]},
-      {"section":"IDENTIFIERS", "items": [
-        {"name":"Bandana (For Shirts Without Collars)"}
-      ]},
-      {"section":"ARMBANDS", "items": [
-        {"name":"Rolled Sleeve Armband","group":"armband"},
-        {"name":"Armband","group":"armband"},
-        {"name":"CDF Armband","group":"armband"}
-      ]},
       {"section":"ACCESSORIES", "items": [
         {"name":"Watch"}
       ]},
@@ -216,6 +208,14 @@
         {"name":"Shoulder Bandolier (Black)","group":"shoulderbandolier"},
         {"name":"Shoulder Bandolier (Tan)","group":"shoulderbandolier"},
         {"name":"Shoulder Bandolier (Olive)","group":"shoulderbandolier"}
+      ]},
+      {"section":"IDENTIFIERS", "items": [
+        {"name":"Bandana (For Shirts Without Collars)"}
+      ]},
+      {"section":"ARMBANDS", "items": [
+        {"name":"Rolled Sleeve Armband","group":"armband"},
+        {"name":"Armband","group":"armband"},
+        {"name":"CDF Armband","group":"armband"}
       ]},
       {"section":"COLLARS AND HOODS", "items": [
         {"name":"Engineer Coveralls Collar (Kinda Grey)","set":"engineer-coveralls-kinda-grey"},

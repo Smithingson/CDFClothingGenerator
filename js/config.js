@@ -27,5 +27,5 @@ export const SHOWCASE = {
   },
   // Pants are drawn first, then the shirt over them.
   order: ["pants", "shirt"],
-  skinDefault: "#EAB892",
+  skinDefault: "#CC8E69",
 };

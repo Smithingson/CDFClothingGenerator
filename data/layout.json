@@ -125,7 +125,9 @@
         {"name":"Engineer Coveralls (Kinda Grey) +","group":"coveralls","set":"engineer-coveralls-kinda-grey"},
         {"name":"Rolled Up Engineer Coveralls (Kinda Grey) +","group":"coveralls","set":"rolled-up-engineer-coveralls-kinda-grey"},
         {"name":"Engineer Coveralls (Tan) +","group":"coveralls","set":"engineer-coveralls-tan"},
-        {"name":"Rolled Up Engineer Coveralls (Tan) +","group":"coveralls","set":"rolled-up-engineer-coveralls-tan"}
+        {"name":"Rolled Up Engineer Coveralls (Tan) +","group":"coveralls","set":"rolled-up-engineer-coveralls-tan"},
+        {"name":"Mechanic Coveralls (Blue) +","group":"coveralls","set":"mechanic-coveralls-blue"},
+        {"name":"Mechanic Coveralls (Green) +","group":"coveralls","set":"mechanic-coveralls-green"}
       ]},
       {"section":"ACCESSORIES", "items": [
         {"name":"Watch"}
@@ -164,7 +166,18 @@
         {"name":"“Virus and Sons” Anorak (Tasteful Magenta) (Cool Cat)","group":"outerwear","set":"virus-and-sons-anorak-tasteful-magenta-cool-cat"},
         {"name":"“Agent” Coat (Blue) +","group":"outerwear","set":"agent-coat-blue"},
         {"name":"“Agent” Coat (Brown) +","group":"outerwear","set":"agent-coat-brown"},
-        {"name":"“Agent” Coat (Tan) +","group":"outerwear","set":"agent-coat-tan"}
+        {"name":"“Agent” Coat (Tan) +","group":"outerwear","set":"agent-coat-tan"},
+        {"name":"Hoodie (Red)","group":"outerwear","set":"hoodie-red"},
+        {"name":"Hoodie (Blue)","group":"outerwear","set":"hoodie-blue"},
+        {"name":"Hoodie (White)","group":"outerwear","set":"hoodie-white"},
+        {"name":"Hoodie (Black)","group":"outerwear","set":"hoodie-black"},
+        {"name":"Open Hoodie (Red)","group":"outerwear","set":"open-hoodie-red"},
+        {"name":"Open Hoodie (Blue)","group":"outerwear","set":"open-hoodie-blue"},
+        {"name":"Open Hoodie (White)","group":"outerwear","set":"open-hoodie-white"},
+        {"name":"Open Hoodie (Black)","group":"outerwear","set":"open-hoodie-black"},
+        {"name":"Cargo Vest (Brown) +","group":"outerwear","set":"cargo-vest-brown"},
+        {"name":"Cargo Vest (Green) +","group":"outerwear","set":"cargo-vest-green"},
+        {"name":"Cargo Vest (Black) +","group":"outerwear","set":"cargo-vest-black"}
       ]},
       {"section":"ARMOR", "items": [
         {"name":"“The Apron”"}
@@ -253,7 +266,18 @@
         {"name":"“Virus and Sons” Anorak Hood (Tasteful Magenta) (Cool Cat)","set":"virus-and-sons-anorak-tasteful-magenta-cool-cat"},
         {"name":"“Agent” Coat Collar (Blue)","set":"agent-coat-blue"},
         {"name":"“Agent” Coat Collar (Brown)","set":"agent-coat-brown"},
-        {"name":"“Agent” Coat Collar (Tan)","set":"agent-coat-tan"}
+        {"name":"“Agent” Coat Collar (Tan)","set":"agent-coat-tan"},
+        {"name":"Hoodie Hood (Red)","set":"hoodie-red"},
+        {"name":"Hoodie Hood (Blue)","set":"hoodie-blue"},
+        {"name":"Hoodie Hood (White)","set":"hoodie-white"},
+        {"name":"Hoodie Hood (Black)","set":"hoodie-black"},
+        {"name":"Open Hoodie Hood (Red)","set":"open-hoodie-red"},
+        {"name":"Open Hoodie Hood (Blue)","set":"open-hoodie-blue"},
+        {"name":"Open Hoodie Hood (White)","set":"open-hoodie-white"},
+        {"name":"Open Hoodie Hood (Black)","set":"open-hoodie-black"},
+        {"name":"Cargo Vest Collar (Brown)","set":"cargo-vest-brown"},
+        {"name":"Cargo Vest Collar (Green)","set":"cargo-vest-green"},
+        {"name":"Cargo Vest Collar (Black)","set":"cargo-vest-black"}
       ]}
     ],
     "pants": [
@@ -365,7 +389,9 @@
         {"name":"Engineer Coveralls (Kinda Grey) -","group":"coveralls","set":"engineer-coveralls-kinda-grey"},
         {"name":"Rolled Up Engineer Coveralls (Kinda Grey) -","group":"coveralls","set":"rolled-up-engineer-coveralls-kinda-grey"},
         {"name":"Engineer Coveralls (Tan) -","group":"coveralls","set":"engineer-coveralls-tan"},
-        {"name":"Rolled Up Engineer Coveralls (Tan) -","group":"coveralls","set":"rolled-up-engineer-coveralls-tan"}
+        {"name":"Rolled Up Engineer Coveralls (Tan) -","group":"coveralls","set":"rolled-up-engineer-coveralls-tan"},
+        {"name":"Mechanic Coveralls (Blue) -","group":"coveralls","set":"mechanic-coveralls-blue"},
+        {"name":"Mechanic Coveralls (Green) -","group":"coveralls","set":"mechanic-coveralls-green"}
       ]},
       {"section":"DROPDOWNS", "items": [
         {"name":"Lab Coat -","set":"lab-coat"},
@@ -375,7 +401,10 @@
         {"name":"M65 (Tan) -","group":"dropdown","set":"m65-tan"},
         {"name":"“Agent” Coat (Blue) -","group":"dropdown","set":"agent-coat-blue"},
         {"name":"“Agent” Coat (Brown) -","group":"dropdown","set":"agent-coat-brown"},
-        {"name":"“Agent” Coat (Tan) -","group":"dropdown","set":"agent-coat-tan"}
+        {"name":"“Agent” Coat (Tan) -","group":"dropdown","set":"agent-coat-tan"},
+        {"name":"Cargo Vest (Brown) -","group":"dropdown","set":"cargo-vest-brown"},
+        {"name":"Cargo Vest (Green) -","group":"dropdown","set":"cargo-vest-green"},
+        {"name":"Cargo Vest (Black) -","group":"dropdown","set":"cargo-vest-black"}
       ]}
     ]
   }

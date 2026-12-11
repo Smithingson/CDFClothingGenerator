@@ -68,10 +68,10 @@ const headingCase = text => text.toLowerCase().replace(/(^|[\s(\-\/])(\p{L})/gu,
 export function itemSections(sections, { isOn, groupIsEmpty, onToggle, onGroupNone }) {
   const out = [];
   // A group can span sections (e.g. plain, patterned and ranked tunics): one pick across all of them,
-  // with the "None" choice shown once, in the topmost of those sections.
+  // with the "None" choice shown once, in the first of those sections listed.
   const sectionsWith = g => sections.filter(s => s.items.some(l => l.group === g)).length;
   const noneShown = new Set();
-  for (const s of [...sections].reverse()) {
+  for (const s of sections) {   // listed skin-outwards: bottom layer's section first (items inside stay top layer first)
     const items = [...s.items].reverse();
     if (!items.length) continue;
     const content = s.notes.map(t => el("p", { className: "secnote", textContent: sentenceCase(t) }));

@@ -40,7 +40,7 @@ body { background: url("../assets/site/edge-left.png") left top / 220px auto rep
   color: var(--ink); font: 16px/1.45 var(--body); }
 @media (max-width: 1099px) { body { background-size: 40px auto, 40px auto, auto; } }
 .wrap { margin: 0 auto; padding-block: 20px 40px; padding-inline: var(--pad); }
-.logo { display: block; width: min(240px, 100%); height: auto; }
+.logo { display: block; width: 240px; max-width: 100%; height: auto; }
 .top a { color: var(--gold); }
 
 /* Pinned header: logo, title and the two template downloads. Stays inside the red edges. */
@@ -53,6 +53,9 @@ h1 { font: 400 clamp(24px, 2.6vw, 32px)/1.05 var(--title); color: var(--ink); ma
 .switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--panel); }
 .switch button { font: 600 15px/1 var(--body); border: 0; background: transparent; color: var(--ink); padding: 12px 22px; border-radius: 999px; cursor: pointer; }
 .switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.switch button { display: inline-flex; align-items: center; gap: 8px; }
+.switch svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
+.stage .switch { display: none; } /* desktop uses the one in the top bar; phones use this pinned one */
 .switch button:focus-visible, .save:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 .grid { display: grid; grid-template-columns: minmax(320px, 560px) minmax(0, 1fr); gap: 28px; align-items: start; }
@@ -150,6 +153,7 @@ footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line);
   /* Phones: the header scrolls away; the preview and the Shirt/Pants switch stay pinned as a small bar. */
   .top { position: static; margin-bottom: 0; box-shadow: none; }
   .top-tools { width: 100%; }
+  .top .switch { display: none; }
   .top .btns { width: 100%; }
   .top .btns .save { flex: 1; }
   .grid { display: block; }

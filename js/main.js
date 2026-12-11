@@ -177,14 +177,27 @@ function showStatus() {
 
 // ---- Lists ---------------------------------------------------------------------------------------------
 
+// A coat (Outerwear) ticks its matching dropdown on the pants; taking the coat off or swapping it takes that dropdown off.
+const dropdownsOf = coat => coat.section !== "OUTERWEAR" ? [] :
+  catalog.garments.pants.items.filter(p => p.section === "DROPDOWNS" && p.sets.some(s => coat.sets.includes(s)));
+function setItem(l, on) {
+  const leaving = !on ? [l] : l.group ? outfit.items(l.garment).filter(o => o.group === l.group && outfit.isOn(o)) : [];
+  for (const c of leaving) for (const d of dropdownsOf(c)) outfit.set(d, false);
+  outfit.set(l, on);
+  if (on) for (const d of dropdownsOf(l)) outfit.set(d, true);
+}
+
 function renderList() {
   const g = view.garment;
   const sections = catalog.garments[g].sections.filter(s => s.branch === view.branch);
   $("list").replaceChildren(...itemSections(sections, {
     isOn: l => outfit.isOn(l),
     groupIsEmpty: group => outfit.groupIsEmpty(g, group),
-    onToggle: (l, on) => { outfit.set(l, on); refresh(); },
-    onGroupNone: group => { outfit.clearGroup(g, group); refresh(); },
+    onToggle: (l, on) => { setItem(l, on); refresh(); },
+    onGroupNone: group => {
+      for (const c of outfit.items(g).filter(o => o.group === group && outfit.isOn(o))) setItem(c, false);
+      outfit.clearGroup(g, group); refresh();
+    },
   }));
   $("mine").replaceChildren(customSection({
     title: `Custom ${GARMENT_LABEL[g]} Layers`,

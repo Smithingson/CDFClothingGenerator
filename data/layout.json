@@ -80,6 +80,7 @@
         {"name":"“The Uncle Special” (Blue)","group":"undershirt"},
         {"name":"“The Uncle Special” (Olive)","group":"undershirt"}
       ]},
+      {"section":"WAISTBANDS", "items": []},
       {"section":"BUTTON UPS AND BANDANAS", "items": [
         {"name":"Button Up 1 (Rich Red)","group":"buttonup","set":"button-up-1"},
         {"name":"Rolled Button Up 1 (Rich Red)","group":"buttonup","set":"button-up-1"},

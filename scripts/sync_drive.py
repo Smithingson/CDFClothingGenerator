@@ -15,7 +15,7 @@ import os
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 W, H = 585, 559
 MAX_BYTES = 5 * 1024 * 1024
@@ -27,6 +27,15 @@ _SLUGS = {b["name"]: b["slug"] for b in _CONFIG}
 SLUG = lambda b: _SLUGS[b]
 API = "https://www.googleapis.com/drive/v3/files"
 FOLDER = "application/vnd.google-apps.folder"
+# The faces of Roblox's shirt/pants template (x, y, w, h). Anything a creator leaves outside them (a background,
+# credits, the template frame) never shows in game, so it is dropped rather than drawn over the outfit.
+TEMPLATE_FACES = [(231, 74, 128, 128), (427, 74, 128, 128), (165, 74, 64, 128), (361, 74, 64, 128), (231, 8, 128, 64),
+                  (231, 204, 128, 64), (217, 355, 64, 128), (85, 355, 64, 128), (19, 355, 64, 128), (151, 355, 64, 128),
+                  (217, 289, 64, 64), (217, 485, 64, 64), (308, 355, 64, 128), (440, 355, 64, 128), (374, 355, 64, 128),
+                  (506, 355, 64, 128), (308, 289, 64, 64), (308, 485, 64, 64)]
+TEMPLATE_MASK = Image.new("L", (585, 559), 0)
+for _x, _y, _w, _h in TEMPLATE_FACES:
+    TEMPLATE_MASK.paste(255, (_x, _y, _x + _w, _y + _h))
 
 
 def list_children(session, parent_id):
@@ -134,6 +143,10 @@ def build(entries, site, skipped):
             skipped.append((where, "is completely transparent")); continue
         if lo != 0:
             skipped.append((where, "has no transparent areas (it would cover the whole template)")); continue
+        alpha = ImageChops.multiply(alpha, TEMPLATE_MASK)
+        if alpha.getbbox() is None:
+            skipped.append((where, "has nothing inside the template's clothing areas")); continue
+        im.putalpha(alpha)
         seen.add(key)
         x0, y0, x1, y1 = alpha.getbbox()
         n = counters.get((branch, garment), 0); counters[(branch, garment)] = n + 1

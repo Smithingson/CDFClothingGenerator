@@ -274,7 +274,10 @@
         {"name":"ROTHCO BDU Bandana","set":"rothco-bdu"},
         {"name":"Rolled Sleeve Armband","group":"armband"},
         {"name":"Armband","group":"armband"},
-        {"name":"CDF Armband","group":"armband"}
+        {"name":"CDF Armband","group":"armband"},
+        {"name":"'Scrap' Armband","group":"armband"},
+        {"name":"'Gold Army' Armband 1","group":"armband"},
+        {"name":"'Gold Army' Armband 2","group":"armband"}
       ]},
       {"section":"COLLARS AND HOODS", "items": [
         {"name":"Engineer Coveralls Collar (Kinda Grey)","set":"engineer-coveralls-kinda-grey"},

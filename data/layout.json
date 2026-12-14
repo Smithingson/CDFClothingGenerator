@@ -466,9 +466,9 @@
         {"name":"“Agent” Coat (Blue) -","group":"dropdown","set":"agent-coat-blue"},
         {"name":"“Agent” Coat (Brown) -","group":"dropdown","set":"agent-coat-brown"},
         {"name":"“Agent” Coat (Tan) -","group":"dropdown","set":"agent-coat-tan"},
-        {"name":"Cargo Vest (Brown) -","group":"dropdown","set":"cargo-vest-brown"},
-        {"name":"Cargo Vest (Green) -","group":"dropdown","set":"cargo-vest-green"},
-        {"name":"Cargo Vest (Black) -","group":"dropdown","set":"cargo-vest-black"}
+        {"name":"Cargo Vest (Brown) -","group":"vest-dropdown","set":"cargo-vest-brown"},
+        {"name":"Cargo Vest (Green) -","group":"vest-dropdown","set":"cargo-vest-green"},
+        {"name":"Cargo Vest (Black) -","group":"vest-dropdown","set":"cargo-vest-black"}
       ]}
     ]
   }
